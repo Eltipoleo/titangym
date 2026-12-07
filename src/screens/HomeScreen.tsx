@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { QRCodeSVG } from 'qrcode.react';
 import { useAuth } from '../context/AuthContext';
 import { supabase } from '../lib/supabase';
+import PermisosCard from './PermisosCard';
 import Branches from './Branches';
 
 export default function HomeScreen() {
@@ -69,6 +70,7 @@ export default function HomeScreen() {
         <button className="btn" onClick={pay}>{active ? 'Renovar membresía' : 'Pagar membresía'}</button>
         {msg && <p className="sub" style={{ margin: '12px 0 0' }}>{msg}</p>}
       </div>
+      <PermisosCard />
 
       <h2 style={{ marginBottom: 0 }}>Sucursales</h2>
       <Branches />
